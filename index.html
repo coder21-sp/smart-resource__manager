@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subham's Project Hub</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+      /* Minimal adjustments for layout that Bootstrap utilities can't perfectly cover in 5.3 without custom builds */
+      .sidebar {
+        width: 280px;
+        min-height: 100vh;
+        border-right: 2px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Smooth theme transition */
+      body,
+      .card,
+      .sidebar,
+      .navbar,
+      .modal-content {
+        transition:
+          background-color 0.3s,
+          color 0.3s,
+          border-color 0.3s;
+      }
+
+      /* Gradient Button Styling */
+      .btn-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-gradient::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+      }
+
+      .btn-gradient:hover::before {
+        left: 100%;
+      }
+
+      .btn-gradient:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        color: white;
+      }
+
+      .btn-gradient:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+      }
+
+      /* Enhanced Card Styling */
+      .card {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        border-color: rgba(102, 126, 234, 0.3);
+      }
+
+      /* Button outline enhancement */
+      .btn-outline-primary {
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline-primary:hover {
+        background-color: rgba(102, 126, 234, 0.1);
+        border-color: #667eea;
+        color: #667eea;
+      }
+
+      /* Sidebar Link Enhancement */
+      .nav-link {
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        margin-bottom: 4px;
+      }
+
+      .nav-link.active {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+        border-left: 3px solid #667eea;
+        padding-left: calc(1rem - 3px);
+      }
+
+      .nav-link:hover {
+        background-color: rgba(102, 126, 234, 0.1);
+        transform: translateX(4px);
+      }
+
+      /* New header styling */
+      header {
+        background: linear-gradient(to right, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Notification Dropdown Styling */
+      .dropdown-menu {
+        animation: slideDown 0.3s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .list-group-item {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .list-group-item:hover {
+        background: rgba(102, 126, 234, 0.08) !important;
+        transform: translateX(5px);
+      }
+
+      .notification-badge-pulse {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+
+      /* Button hover effects in notifications */
+      .list-group-item .btn {
+        transition: all 0.2s ease;
+      }
+
+      .list-group-item .btn:hover {
+        transform: scale(1.05);
+      }
+
+      /* Quick Actions Button Styling */
+      .btn-outline-primary,
+      .btn-outline-success,
+      .btn-outline-warning,
+      .btn-outline-info {
+        border-width: 2px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline-primary:hover,
+      .btn-outline-success:hover,
+      .btn-outline-warning:hover,
+      .btn-outline-info:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-outline-primary:active,
+      .btn-outline-success:active,
+      .btn-outline-warning:active,
+      .btn-outline-info:active {
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+
+  <body class="bg-body-secondary">
+    <div class="d-flex" id="wrapper">
+      <!-- Sidebar -->
+      <div
+        class="sidebar bg-body-tertiary border-end p-3 d-none d-lg-flex flex-column flex-shrink-0 position-fixed top-0 start-0 z-3"
+      >
+        <a
+          href="/"
+          class="d-flex align-items-center mb-4 mb-md-0 me-md-auto link-body-emphasis text-decoration-none p-2 rounded-3\"
+          style=\"background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);\"
+        >
+          <div style=\"background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 10px; border-radius: 8px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;\">
+            <i class=\"fa-solid fa-robot text-white\"></i>
+          </div>
+          <div class=\"ms-2\">
+            <span class=\"fs-5 fw-bold\" style=\"background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;\">Resource Mgr</span>
+            <div class=\"small text-secondary\">Suite v2.0</div>
+          </div>
+        </a>
+        <hr />
+        <ul class="nav nav-pills flex-column mb-auto gap-2">
+          <li class="nav-item">
+            <a
+              href="#"
+              class="nav-link active d-flex align-items-center"
+              aria-current="page"
+            >
+              <i class="fa-solid fa-gauge-high me-3 w-25 text-center"></i>
+              Command Center
+            </a>
+          </li>
+          <li>
+            <a
+              href="#allocations"
+              class="nav-link link-body-emphasis d-flex align-items-center"
+            >
+              <i class="fa-solid fa-diagram-project me-3 w-25 text-center"></i>
+              Task Board
+            </a>
+          </li>
+          <li>
+            <a
+              href="#teams"
+              class="nav-link link-body-emphasis d-flex align-items-center"
+            >
+              <i class="fa-solid fa-users me-3 w-25 text-center"></i>
+              My Teams
+            </a>
+          </li>
+          <li>
+            <a
+              href="#projects"
+              class="nav-link link-body-emphasis d-flex align-items-center"
+            >
+              <i class="fa-solid fa-briefcase me-3 w-25 text-center"></i>
+              Portfolio
+            </a>
+          </li>
+          <li>
+            <a
+              href="#reports"
+              class="nav-link link-body-emphasis d-flex align-items-center"
+            >
+              <i class="fa-solid fa-file-lines me-3 w-25 text-center"></i>
+              Insights
+            </a>
+          </li>
+        </ul>
+        <hr />
+        <div class="dropdown">
+          <a
+            href="#"
+            class="d-flex align-items-center link-body-emphasis text-decoration-none dropdown-toggle p-2 rounded-3"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            style="transition: all 0.3s ease; background: rgba(102, 126, 234, 0.08);"
+          >
+            <img
+              src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg"
+              alt=""
+              width="36"
+              height="36"
+              class="rounded-circle me-2 object-fit-cover border border-2 border-primary"
+            />
+            <strong>Subham</strong>
+          </a>
+          <ul class="dropdown-menu text-small shadow rounded-3" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border: 1px solid rgba(102, 126, 234, 0.2);">
+            <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('create-project')">New project...</a></li>
+            <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('settings')">Settings</a></li>
+            <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('profile')">Profile</a></li>
+            <li>
+              <hr class="dropdown-divider" />
+            </li>
+            <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('logout')">Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mobile Offcanvas Sidebar -->
+      <div
+        class="offcanvas offcanvas-start bg-body-tertiary"
+        tabindex="-1"
+        id="mobileSidebar"
+      >
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title fw-bold">
+            <i class="fa-solid fa-robot me-2 text-primary"></i> WorkFlow Pro
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column h-100">
+          <!-- Same Nav Content as Desktop -->
+          <ul class="nav nav-pills flex-column mb-auto gap-2">
+            <li class="nav-item">
+              <a
+                href="#"
+                class="nav-link active d-flex align-items-center"
+                aria-current="page"
+              >
+                <i class="fa-solid fa-gauge-high me-3 w-25 text-center"></i>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a
+                href="#projects"
+                class="nav-link link-body-emphasis d-flex align-items-center"
+              >
+                <i class="fa-solid fa-briefcase me-3 w-25 text-center"></i>
+                Projects
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      <div
+        class="w-100"
+        style="margin-left: 280px; @media (max-width: 991px) {margin-left: 0}"
+      >
+        <!-- Responsive wrapper styling hack for inline specific style needed due to fixed sidebar width -->
+        <style>
+          @media (max-width: 991.98px) {
+            .w-100[style] {
+              margin-left: 0 !important;
+            }
+          }
+        </style>
+
+        <!-- Top Header -->
+        <header class="p-3 mb-4 sticky-top" style=\"background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.1);\">
+          <div
+            class="container-fluid d-flex align-items-center justify-content-between"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <button
+                class="btn btn-outline-secondary d-lg-none"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#mobileSidebar"
+              >
+                <i class="fa-solid fa-bars"></i>
+              </button>
+              <h4 class="mb-0 d-none d-sm-block fw-semibold\">Dashboard</h4>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+              <form class="d-none d-md-flex" role="search">
+                <div class="input-group">
+                  <span class="input-group-text bg-body-secondary border-end-0"
+                    ><i class="fa-solid fa-magnifying-glass text-secondary"></i
+                  ></span>
+                  <input
+                    class="form-control bg-body-secondary border-start-0"
+                    type="search"
+                    placeholder="Search..."
+                    aria-label="Search"
+                  />
+                </div>
+              </form>
+
+              <div class="vr mx-2"></div>
+
+              <!-- Theme Toggle -->
+              <button
+                class="btn btn-outline-secondary rounded-circle p-2"
+                id="themeToggle"
+                style="width: 40px; height: 40px"
+              >
+                <i class="fa-regular fa-moon" id="themeIcon"></i>
+              </button>
+
+              <!-- Notification Dropdown -->
+              <div class="dropdown">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary position-relative rounded-circle p-2"
+                  style="width: 40px; height: 40px"
+                  id="notificationDropdown"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="fa-regular fa-bell"></i>
+                  <span
+                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                    style="font-size: 0.65rem; padding: 0.25em 0.5em;"
+                  >
+                    5
+                    <span class="visually-hidden">unread notifications</span>
+                  </span>
+                </button>
+                
+                <div class="dropdown-menu dropdown-menu-end shadow-lg rounded-3 p-0" style="width: 380px; max-height: 500px; overflow-y: auto; border: 1px solid rgba(102, 126, 234, 0.2);">
+                  <div class="p-3 border-bottom" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h6 class="mb-0 fw-bold">Notifications</h6>
+                      <button class="btn btn-sm btn-link text-primary text-decoration-none p-0" onclick="markAllAsRead()">Mark all as read</button>
+                    </div>
+                  </div>
+                  
+                  <div class="list-group list-group-flush">
+                    <!-- Notification 1 -->
+                    <div class="list-group-item list-group-item-action p-3 border-0" style="background: rgba(102, 126, 234, 0.05);">
+                      <div class="d-flex align-items-start">
+                        <div class="flex-shrink-0">
+                          <div class="rounded-circle p-2 text-white" style="background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-user-plus"></i>
+                          </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <h6 class="mb-1 fw-semibold">New Team Member</h6>
+                              <p class="mb-2 small text-muted">Sarah joined the Cloud Engineering team</p>
+                              <span class="badge bg-primary-subtle text-primary small">2 min ago</span>
+                            </div>
+                          </div>
+                          <div class="mt-2">
+                            <button class="btn btn-sm btn-primary rounded-pill px-3 me-2" onclick="handleNotificationAction('welcome', 1)">
+                              <i class="fa-solid fa-check me-1"></i>Welcome
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="dismissNotification(1)">
+                              Dismiss
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Notification 2 -->
+                    <div class="list-group-item list-group-item-action p-3 border-0">
+                      <div class="d-flex align-items-start">
+                        <div class="flex-shrink-0">
+                          <div class="rounded-circle p-2 text-white" style="background: linear-gradient(135deg, #198754 0%, #20c997 100%); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-check-circle"></i>
+                          </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <h6 class="mb-1 fw-semibold">Project Completed</h6>
+                              <p class="mb-2 small text-muted">E-Commerce Platform milestone reached 100%</p>
+                              <span class="badge bg-success-subtle text-success small">15 min ago</span>
+                            </div>
+                          </div>
+                          <div class="mt-2">
+                            <button class="btn btn-sm btn-success rounded-pill px-3 me-2" onclick="handleNotificationAction('view', 2)">
+                              <i class="fa-solid fa-eye me-1"></i>View Details
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="dismissNotification(2)">
+                              Dismiss
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Notification 3 -->
+                    <div class="list-group-item list-group-item-action p-3 border-0">
+                      <div class="d-flex align-items-start">
+                        <div class="flex-shrink-0">
+                          <div class="rounded-circle p-2 text-white" style="background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-exclamation-triangle"></i>
+                          </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <h6 class="mb-1 fw-semibold">Task Deadline Approaching</h6>
+                              <p class="mb-2 small text-muted">Cloud Migration review due in 2 days</p>
+                              <span class="badge bg-warning-subtle text-warning small">1 hour ago</span>
+                            </div>
+                          </div>
+                          <div class="mt-2">
+                            <button class="btn btn-sm btn-warning rounded-pill px-3 me-2" onclick="handleNotificationAction('review', 3)">
+                              <i class="fa-solid fa-tasks me-1"></i>Review Now
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="dismissNotification(3)">
+                              Later
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Notification 4 -->
+                    <div class="list-group-item list-group-item-action p-3 border-0">
+                      <div class="d-flex align-items-start">
+                        <div class="flex-shrink-0">
+                          <div class="rounded-circle p-2 text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-comment"></i>
+                          </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <h6 class="mb-1 fw-semibold">New Comment</h6>
+                              <p class="mb-2 small text-muted">Subham commented on Smart Analytics AI</p>
+                              <span class="badge bg-info-subtle text-info small">3 hours ago</span>
+                            </div>
+                          </div>
+                          <div class="mt-2">
+                            <button class="btn btn-sm btn-info rounded-pill px-3 me-2" onclick="handleNotificationAction('reply', 4)">
+                              <i class="fa-solid fa-reply me-1"></i>Reply
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="dismissNotification(4)">
+                              Dismiss
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Notification 5 -->
+                    <div class="list-group-item list-group-item-action p-3 border-0">
+                      <div class="d-flex align-items-start">
+                        <div class="flex-shrink-0">
+                          <div class="rounded-circle p-2 text-white" style="background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-bell"></i>
+                          </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                          <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                              <h6 class="mb-1 fw-semibold">System Update</h6>
+                              <p class="mb-2 small text-muted">WorkFlow Pro v2.1 is now available</p>
+                              <span class="badge bg-secondary-subtle text-secondary small">5 hours ago</span>
+                            </div>
+                          </div>
+                          <div class="mt-2">
+                            <button class="btn btn-sm btn-danger rounded-pill px-3 me-2" onclick="handleNotificationAction('update', 5)">
+                              <i class="fa-solid fa-download me-1"></i>Update Now
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="dismissNotification(5)">
+                              Skip
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="p-3 border-top text-center">
+                    <button class="btn btn-sm btn-gradient rounded-pill px-4" onclick="navigateToPage('all-notifications')">
+                      <i class="fa-solid fa-list me-2"></i>View All Notifications
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="container-fluid px-4 pb-5">
+          <!-- KPI Cards -->
+          <div class="row g-4 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="card border-0 shadow-sm h-100 rounded-4\">
+                <div class="card-body p-4\">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-2"
+                  >
+                    <h6
+                      class="text-body-secondary text-uppercase fw-semibold small"
+                    >
+                      Team Members
+                    </h6>
+                    <div
+                      class=\"rounded-circle p-2 d-flex align-items-center justify-content-center text-white\"
+                      style=\"width: 40px; height: 40px; background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);\"
+                    >
+                      <i class="fa-solid fa-users\"></i>
+                    </div>
+                  </div>
+                  <h3 class="fw-bold mb-1\">128</h3>
+                  <div class=\"d-flex align-items-center\">
+                    <span
+                      class="badge bg-success-subtle text-success rounded-pill me-2"
+                      ><i class="fa-solid fa-arrow-up"></i> 12%</span
+                    >
+                    <span class="small text-body-secondary">vs last quarter</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body p-4">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-2"
+                  >
+                    <h6
+                      class="text-body-secondary text-uppercase fw-semibold small"
+                    >
+                      Active Projects
+                    </h6>
+                    <div
+                      class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white"
+                      style="width: 40px; height: 40px; background: linear-gradient(135deg, #198754 0%, #20c997 100%);"
+                    >
+                      <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                  </div>
+                  <h3 class="fw-bold mb-1">31</h3>
+                  <div class="d-flex align-items-center">
+                    <span
+                      class="badge bg-primary-subtle text-primary rounded-pill me-2"
+                      >7 New</span
+                    >
+                    <span class="small text-body-secondary">this month</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body p-4">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-2"
+                  >
+                    <h6
+                      class="text-body-secondary text-uppercase fw-semibold small"
+                    >
+                      Avg Utilization
+                    </h6>
+                    <div
+                      class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white"
+                      style="width: 40px; height: 40px; background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);"
+                    >
+                      <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                  </div>
+                  <h3 class="fw-bold mb-1">89%</h3>
+                  <div class="d-flex align-items-center">
+                    <span
+                      class="badge bg-success-subtle text-success rounded-pill me-2"
+                      >Excellent</span
+                    >
+                    <span class="small text-body-secondary">performance</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body p-4">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-2"
+                  >
+                    <h6
+                      class="text-body-secondary text-uppercase fw-semibold small"
+                    >
+                      On Bench
+                    </h6>
+                    <div
+                      class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white"
+                      style="width: 40px; height: 40px; background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);"
+                    >
+                      <i class="fa-solid fa-user-clock"></i>
+                    </div>
+                  </div>
+                  <h3 class="fw-bold mb-1">8</h3>
+                  <div class="d-flex align-items-center">
+                    <span
+                      class="badge bg-warning-subtle text-warning rounded-pill me-2"
+                      >Medium</span
+                    >
+                    <span class="small text-body-secondary"
+                      >available now</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Section -->
+          <div class="row g-3 mb-4">
+            <div class="col-12">
+              <div class="card border-0 shadow-sm rounded-4" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);">
+                <div class="card-body p-4">
+                  <h6 class="fw-bold mb-3 text-uppercase small text-muted">Quick Actions</h6>
+                  <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                      <button class="btn btn-outline-primary w-100 rounded-3 p-3 d-flex flex-column align-items-center" onclick="navigateToPage('create-task')">
+                        <i class="fa-solid fa-plus-circle fa-2x mb-2"></i>
+                        <span class="fw-semibold">New Task</span>
+                      </button>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <button class="btn btn-outline-success w-100 rounded-3 p-3 d-flex flex-column align-items-center" onclick="navigateToPage('add-member')">
+                        <i class="fa-solid fa-user-plus fa-2x mb-2"></i>
+                        <span class="fw-semibold">Add Member</span>
+                      </button>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <button class="btn btn-outline-warning w-100 rounded-3 p-3 d-flex flex-column align-items-center" onclick="navigateToPage('reports')">
+                        <i class="fa-solid fa-chart-bar fa-2x mb-2"></i>
+                        <span class="fw-semibold">Generate Report</span>
+                      </button>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <button class="btn btn-outline-info w-100 rounded-3 p-3 d-flex flex-column align-items-center" onclick="navigateToPage('calendar')">
+                        <i class="fa-solid fa-calendar-days fa-2x mb-2"></i>
+                        <span class="fw-semibold">View Calendar</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart and Table -->
+          <div class="row g-4 mb-5">
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                  <h5 class="fw-bold mb-0">Performance Analytics</h5>
+                </div>
+                <div class="card-body px-4 pb-4">
+                  <canvas id="utilChart" height="150"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div
+                  class="card-header bg-transparent border-0 pt-4 px-4 d-flex justify-content-between align-items-center"
+                >
+                  <h5 class="fw-bold mb-0">Top Allocations</h5>
+                  <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="navigateToPage('allocations')">
+                    View All
+                  </button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th class="ps-4">Team</th>
+                          <th>Members</th>
+                          <th class="pe-4">Capacity</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                              <div class="bg-primary-subtle rounded p-1 me-2">
+                                <i class="fa-solid fa-server text-primary"></i>
+                              </div>
+                              <span class="fw-medium">Cloud Engineering</span>
+                            </div>
+                          </td>
+                          <td>32</td>
+                          <td class="pe-4">
+                            <div
+                              class="d-flex align-items-center gap-2"
+                              style="width: 120px"
+                            >
+                              <div
+                                class="progress w-100"
+                                role="progressbar"
+                                style="height: 6px"
+                              >
+                                <div
+                                  class="progress-bar"
+                                  style="width: 85%"
+                                ></div>
+                              </div>
+                              <span class="small fw-semibold">85%</span>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                              <div class="bg-info-subtle rounded p-1 me-2">
+                                <i class="fa-solid fa-brain text-info"></i>
+                              </div>
+                              <span class="fw-medium">AI & Analytics</span>
+                            </div>
+                          </td>
+                          <td>19</td>
+                          <td class="pe-4">
+                            <div
+                              class="d-flex align-items-center gap-2"
+                              style="width: 120px"
+                            >
+                              <div
+                                class="progress w-100"
+                                role="progressbar"
+                                style="height: 6px"
+                              >
+                                <div
+                                  class="progress-bar bg-info"
+                                  style="width: 71%"
+                                ></div>
+                              </div>
+                              <span class="small fw-semibold">71%</span>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                              <div class="bg-warning-subtle rounded p-1 me-2">
+                                <i
+                                  class="fa-solid fa-mobile-screen text-warning"
+                                ></i>
+                              </div>
+                              <span class="fw-medium">Product Design</span>
+                            </div>
+                          </td>
+                          <td>21</td>
+                          <td class="pe-4">
+                            <div
+                              class="d-flex align-items-center gap-2"
+                              style="width: 120px"
+                            >
+                              <div
+                                class="progress w-100"
+                                role="progressbar"
+                                style="height: 6px"
+                              >
+                                <div
+                                  class="progress-bar bg-warning"
+                                  style="width: 56%"
+                                ></div>
+                              </div>
+                              <span class="small fw-semibold">56%</span>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projects Section -->
+          <div
+            class="d-flex justify-content-between align-items-center mb-4"
+            id="projects"
+          >
+            <h4 class="fw-bold mb-0">My Projects</h4>
+            <button
+              class="btn btn-gradient rounded-pill px-4 fw-semibold"
+              onclick="navigateToPage('create-project')"
+            >
+              <i class="fa-solid fa-plus me-2"></i> Add Project
+            </button>
+          </div>
+
+          <div class="row g-4 mb-5" id="projectGrid">
+            <!-- Project 1 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-3"
+                  >
+                    <div>
+                      <h5 class="card-title fw-bold mb-1">E-Commerce Platform</h5>
+                      <span
+                        class="badge bg-primary-subtle text-primary border border-primary-subtle"
+                        >Full Stack</span
+                      >
+                    </div>
+                    <div class="dropdown">
+                      <button
+                        class="btn btn-link text-body-secondary p-0"
+                        data-bs-toggle="dropdown"
+                      >
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                      </button>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('edit-project?id=payments')">Edit</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('project-details?id=payments')">Details</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="card-text text-body-secondary small">
+                    Building a scalable e-commerce platform with modern
+                    architecture and cloud integration.
+                  </p>
+
+                  <div
+                    class="d-flex justify-content-between align-items-end mt-4"
+                  >
+                    <div class="w-100 me-3">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="small fw-medium">Progress</span>
+                        <span class="small fw-bold">67%</span>
+                      </div>
+                      <div
+                        class="progress"
+                        role="progressbar"
+                        style="height: 6px"
+                      >
+                        <div class="progress-bar" style="width: 67%"></div>
+                      </div>
+                    </div>
+                    <div
+                      class="bg-body-secondary rounded p-2 text-center"
+                      style="min-width: 60px"
+                    >
+                      <div class="small fw-bold">MAR</div>
+                      <div class="fw-bold small text-muted">2026</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar-group d-flex">
+                      <img
+                        src="https://i.pravatar.cc/100?img=1"
+                        class="rounded-circle border border-2 border-body translate-middle-x"
+                        width="30"
+                        height="30"
+                      />
+                      <img
+                        src="https://i.pravatar.cc/100?img=2"
+                        class="rounded-circle border border-2 border-body translate-middle-x ms-n2"
+                        width="30"
+                        height="30"
+                        style="margin-left: -10px"
+                      />
+                      <img
+                        src="https://i.pravatar.cc/100?img=3"
+                        class="rounded-circle border border-2 border-body translate-middle-x ms-n2"
+                        width="30"
+                        height="30"
+                        style="margin-left: -10px"
+                      />
+                    </div>
+                    <span class="small text-muted ms-2">+5 others</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-3"
+                  >
+                    <div>
+                      <h5 class="card-title fw-bold mb-1">Smart Analytics AI</h5>
+                      <span
+                        class="badge bg-success-subtle text-success border border-success-subtle"
+                        >Machine Learning</span
+                      >
+                    </div>
+                    <div class="dropdown">
+                      <button
+                        class="btn btn-link text-body-secondary p-0"
+                        data-bs-toggle="dropdown"
+                      >
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                      </button>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('edit-project?id=ai-insights')">Edit</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('project-details?id=ai-insights')">Details</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="card-text text-body-secondary small">
+                    AI-powered insights platform with real-time data visualization
+                    and predictive modeling capabilities.
+                  </p>
+
+                  <div
+                    class="d-flex justify-content-between align-items-end mt-4"
+                  >
+                    <div class="w-100 me-3">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="small fw-medium">Progress</span>
+                        <span class="small fw-bold">73%</span>
+                      </div>
+                      <div
+                        class="progress"
+                        role="progressbar"
+                        style="height: 6px"
+                      >
+                        <div
+                          class="progress-bar bg-success"
+                          style="width: 73%"
+                        ></div>
+                      </div>
+                    </div>
+                    <div
+                      class="bg-body-secondary rounded p-2 text-center"
+                      style="min-width: 60px"
+                    >
+                      <div class="small fw-bold">APR</div>
+                      <div class="fw-bold small text-muted">2026</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar-group d-flex">
+                      <img
+                        src="https://i.pravatar.cc/100?img=4"
+                        class="rounded-circle border border-2 border-body translate-middle-x"
+                        width="30"
+                        height="30"
+                      />
+                      <img
+                        src="https://i.pravatar.cc/100?img=5"
+                        class="rounded-circle border border-2 border-body translate-middle-x ms-n2"
+                        width="30"
+                        height="30"
+                        style="margin-left: -10px"
+                      />
+                    </div>
+                    <span class="small text-muted ms-2">+2 others</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="col-md-6 col-lg-4">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-3"
+                  >
+                    <div>
+                      <h5 class="card-title fw-bold mb-1">Cloud Migration</h5>
+                      <span
+                        class="badge bg-warning-subtle text-warning border border-warning-subtle"
+                        >Cloud & DevOps</span
+                      >
+                    </div>
+                    <div class="dropdown">
+                      <button
+                        class="btn btn-link text-body-secondary p-0"
+                        data-bs-toggle="dropdown"
+                      >
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                      </button>
+                      <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('edit-project?id=infrastructure')">Edit</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateToPage('project-details?id=infrastructure')">Details</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="card-text text-body-secondary small">
+                    Complete infrastructure modernization with Kubernetes
+                    and microservices architecture.
+                  </p>
+
+                  <div
+                    class="d-flex justify-content-between align-items-end mt-4"
+                  >
+                    <div class="w-100 me-3">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="small fw-medium">Progress</span>
+                        <span class="small fw-bold">58%</span>
+                      </div>
+                      <div
+                        class="progress"
+                        role="progressbar"
+                        style="height: 6px"
+                      >
+                        <div
+                          class="progress-bar bg-warning"
+                          style="width: 58%"
+                        ></div>
+                      </div>
+                    </div>
+                    <div
+                      class="bg-body-secondary rounded p-2 text-center"
+                      style="min-width: 60px"
+                    >
+                      <div class="small fw-bold">MAY</div>
+                      <div class="fw-bold small text-muted">2026</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar-group d-flex">
+                      <img
+                        src="https://i.pravatar.cc/100?img=8"
+                        class="rounded-circle border border-2 border-body translate-middle-x"
+                        width="30"
+                        height="30"
+                      />
+                    </div>
+                    <span class="small text-muted ms-2">Lead only</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reports Section (Restored) -->
+          <div class="d-flex align-items-center mb-4" id="reports">
+            <h4 class="fw-bold mb-0">Insights & Reports</h4>
+          </div>
+          <div class="row g-4 mb-4">
+            <div class="col-md-7">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                  <h5 class="fw-bold mb-0">Team Performance Overview</h5>
+                </div>
+                <div class="card-body px-4 pb-4">
+                  <canvas id="reportBar"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                  <h5 class="fw-bold mb-0">Skill Distribution</h5>
+                </div>
+                <div class="card-body px-4 pb-4">
+                  <canvas id="reportPie"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Footer -->
+          <footer class="mt-5 pt-4 pb-3 border-top" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);">
+            <div class="container-fluid px-4">
+              <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                  <div class="d-flex align-items-center justify-content-center justify-content-md-start">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;">
+                      <i class="fa-solid fa-robot text-white"></i>
+                    </div>
+                    <div class="ms-2">
+                      <strong style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">WorkFlow Pro</strong>
+                      <div class="small text-muted">Created by Subham</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                  <span class="text-muted small">&copy; 2026 WorkFlow Pro. All rights reserved.</span>
+                  <div class="mt-2">
+                    <a href="#" class="text-decoration-none me-3 text-muted"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="text-decoration-none me-3 text-muted"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="text-decoration-none text-muted"><i class="fa-brands fa-linkedin"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="addProjectModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow">
+          <div class="modal-header border-bottom-0 pb-0">
+            <h5 class="modal-title fw-bold">Add New Project</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body pt-4">
+            <form id="addProjectForm">
+              <div class="mb-3">
+                <label class="form-label fw-medium">Project Name</label>
+                <input
+                  type="text"
+                  class="form-control bg-body-tertiary"
+                  id="projectName"
+                  placeholder="e.g. Mobile App Development"
+                  required
+                />
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-medium">Team</label>
+                  <select class="form-select bg-body-tertiary" id="projectTeam">
+                    <option value="Full Stack">Full Stack</option>
+                    <option value="Cloud Engineering">Cloud Engineering</option>
+                    <option value="Cloud & DevOps">Cloud & DevOps</option>
+                    <option value="Machine Learning">Machine Learning</option>
+                    <option value="Product Design">Product Design</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-medium">Due Date</label>
+                  <input
+                    type="month"
+                    class="form-control bg-body-tertiary"
+                    id="projectDue"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-medium">Current Progress</label>
+                <input
+                  type="range"
+                  class="form-range"
+                  id="projectProgress"
+                  min="0"
+                  max="100"
+                  value="0"
+                  oninput="this.nextElementSibling.value = this.value + '%'"
+                />
+                <output class="fw-bold small">0%</output>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-medium">Description</label>
+                <textarea
+                  class="form-control bg-body-tertiary"
+                  id="projectDescription"
+                  rows="3"
+                ></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-top-0 pt-0">
+            <button
+              type="button"
+              class="btn btn-link text-decoration-none text-body-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-gradient rounded-pill px-4 fw-semibold"
+              id="saveProjectBtn"
+            >
+              Add Project
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Wrap in DOMContentLoaded to ensure elements exist
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- THEME LOGIC ---
+        const getStoredTheme = () => localStorage.getItem("theme") || "dark";
+
+        const setTheme = (theme) => {
+          document.documentElement.setAttribute("data-bs-theme", theme);
+          localStorage.setItem("theme", theme);
+
+          const icon = document.getElementById("themeIcon");
+          if (icon) {
+            // Check if icon exists before manipulating
+            if (theme === "dark") {
+              icon.classList.remove("fa-sun");
+              icon.classList.add("fa-moon");
+            } else {
+              icon.classList.remove("fa-moon");
+              icon.classList.add("fa-sun");
+            }
+          }
+
+          if (typeof updateCharts === "function") {
+            updateCharts(theme);
+          }
+        };
+
+        // --- CHART HELPERS ---
+        const getChartColors = (theme) => {
+          const isDark = theme === "dark";
+          return {
+            grid: isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.1)",
+            text: isDark ? "#adb5bd" : "#6c757d",
+          };
+        };
+
+        // Chart instances
+        let utilChart, reportBar, reportPie;
+
+        const updateCharts = (theme) => {
+          const colors = getChartColors(theme);
+
+          if (utilChart) {
+            utilChart.options.scales.y.grid.color = colors.grid;
+            utilChart.options.scales.y.ticks.color = colors.text;
+            // x-axis doesn't have grid in config, just ticks
+            utilChart.options.scales.x.ticks.color = colors.text;
+            utilChart.update();
+          }
+          if (reportBar) {
+            reportBar.options.scales.y.grid.color = colors.grid;
+            reportBar.options.scales.y.ticks.color = colors.text;
+            reportBar.options.scales.x.ticks.color = colors.text;
+            reportBar.update();
+          }
+          // Pie chart doesn't need grid/text update usually, but can update border if needed
+          if (reportPie) {
+            reportPie.update();
+          }
+        };
+
+        // --- INITIALIZE CHARTS ---
+        const initCharts = () => {
+          const theme = getStoredTheme();
+          const colors = getChartColors(theme);
+
+          // 1. Utilization
+          const ctx = document.getElementById("utilChart");
+          if (ctx) {
+            utilChart = new Chart(ctx, {
+              type: "line",
+              data: {
+                labels: ["May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+                datasets: [
+                  {
+                    label: "Overall utilization",
+                    data: [62, 68, 71, 73, 76, 84],
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: "rgba(13,110,253,0.1)",
+                    borderColor: "#0d6efd",
+                    pointBackgroundColor: "#0d6efd",
+                    pointBorderColor: "#fff",
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                  y: {
+                    beginAtZero: false,
+                    min: 40,
+                    max: 100,
+                    grid: { color: colors.grid },
+                    ticks: { color: colors.text },
+                  },
+                  x: {
+                    grid: { display: false },
+                    ticks: { color: colors.text },
+                  },
+                },
+              },
+            });
+          }
+
+          // 2. Report Bar
+          const barCtx = document.getElementById("reportBar");
+          if (barCtx) {
+            reportBar = new Chart(barCtx, {
+              type: "bar",
+              data: {
+                labels: ["Payments", "Analytics", "Infra", "AI", "CRM"],
+                datasets: [
+                  {
+                    label: "Efficiency (%)",
+                    data: [82, 76, 88, 91, 73],
+                    backgroundColor: "rgba(13,110,253,0.7)",
+                    borderRadius: 4,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: { color: colors.grid },
+                    ticks: { color: colors.text },
+                  },
+                  x: {
+                    grid: { display: false },
+                    ticks: { color: colors.text },
+                  },
+                },
+              },
+            });
+          }
+
+          // 3. Report Pie
+          const pieCtx = document.getElementById("reportPie");
+          if (pieCtx) {
+            reportPie = new Chart(pieCtx, {
+              type: "doughnut",
+              data: {
+                labels: ["Frontend", "Backend", "Data Science", "QA", "DevOps"],
+                datasets: [
+                  {
+                    data: [25, 30, 20, 15, 10],
+                    backgroundColor: [
+                      "rgba(13,110,253,0.8)",
+                      "rgba(25,135,84,0.8)",
+                      "rgba(255,193,7,0.8)",
+                      "rgba(220,53,69,0.8)",
+                      "rgba(102,16,242,0.8)",
+                    ],
+                    borderWidth: 0,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    position: "bottom",
+                    labels: { usePointStyle: true },
+                  },
+                },
+              },
+            });
+          }
+        };
+
+        // --- EXECUTION ORDER ---
+        setTheme(getStoredTheme()); // 1. Set styles
+        initCharts(); // 2. Create charts with correct styles
+
+        // --- EVENT LISTENERS ---
+        const toggleBtn = document.getElementById("themeToggle");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const currentTheme =
+              document.documentElement.getAttribute("data-bs-theme");
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+            setTheme(newTheme);
+          });
+        }
+
+        // Add Project Logic
+        const saveBtn = document.getElementById("saveProjectBtn");
+        if (saveBtn) {
+          saveBtn.addEventListener("click", function () {
+            const name = document.getElementById("projectName").value;
+            const team = document.getElementById("projectTeam").value;
+            const progressVal =
+              document.getElementById("projectProgress").value;
+            const due = document.getElementById("projectDue").value;
+            const desc = document.getElementById("projectDescription").value;
+
+            if (!name || !due) {
+              alert("Please fill in required fields.");
+              return;
+            }
+
+            // Determine badge color
+            let badgeClass = "bg-secondary-subtle text-secondary";
+            if (team === "Backend")
+              badgeClass = "bg-primary-subtle text-primary";
+            if (team === "Data Science")
+              badgeClass = "bg-success-subtle text-success";
+            if (team === "DevOps")
+              badgeClass = "bg-warning-subtle text-warning";
+
+            // Parse Date
+            const dateDate = new Date(due);
+            const month = dateDate
+              .toLocaleString("default", { month: "short" })
+              .toUpperCase();
+            const year = dateDate.getFullYear();
+
+            const newCard = `
+                          <div class="col-md-6 col-lg-4">
+                             <div class="card border-0 shadow-sm h-100 rounded-4">
+                                 <div class="card-body">
+                                      <div class="d-flex justify-content-between align-items-start mb-3">
+                                          <div>
+                                              <h5 class="card-title fw-bold mb-1">${name}</h5>
+                                              <span class="badge ${badgeClass} border border-opacity-10">${team}</span>
+                                          </div>
+                                          <div class="dropdown">
+                                              <button class="btn btn-link text-body-secondary p-0" data-bs-toggle="dropdown"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                              <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Action</a></li></ul>
+                                          </div>
+                                      </div>
+                                      <p class="card-text text-body-secondary small">${desc || "No description provided."}</p>
+                                      
+                                      <div class="d-flex justify-content-between align-items-end mt-4">
+                                          <div class="w-100 me-3">
+                                              <div class="d-flex justify-content-between mb-1">
+                                                  <span class="small fw-medium">Progress</span>
+                                                  <span class="small fw-bold">${progressVal}%</span>
+                                              </div>
+                                               <div class="progress" role="progressbar" style="height: 6px">
+                                                 <div class="progress-bar" style="width: ${progressVal}%"></div>
+                                             </div>
+                                          </div>
+                                          <div class="bg-body-secondary rounded p-2 text-center" style="min-width: 60px;">
+                                              <div class="small fw-bold">${month}</div>
+                                               <div class="fw-bold small text-muted">${year}</div>
+                                          </div>
+                                      </div>
+                                 </div>
+                                  <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+                                     <div class="d-flex align-items-center">
+                                         <span class="small text-muted">Just added</span>
+                                     </div>
+                                 </div>
+                             </div>
+                          </div>
+                    `;
+
+            const grid = document.getElementById("projectGrid");
+            if (grid) grid.insertAdjacentHTML("beforeend", newCard);
+
+            const modalEl = document.getElementById("addProjectModal");
+            if (modalEl) {
+              const modal = bootstrap.Modal.getInstance(modalEl);
+              if (modal) modal.hide();
+            }
+            document.getElementById("addProjectForm").reset();
+          });
+        }
+
+        // --- NEW ROUTING FUNCTION ---
+        window.navigateToPage = (page) => {
+          console.log(`Navigating to: ${page}`);
+          
+          // Show a toast-like notification
+          const message = getNavigationMessage(page);
+          showNotification(message);
+          
+          // Store the page in sessionStorage for reference
+          sessionStorage.setItem('lastPage', page);
+          
+          // In a real app, you would use:
+          // window.location.href = `/pages/${page}`;
+          // Or with a router:
+          // router.push(page);
+        };
+
+        const getNavigationMessage = (page) => {
+          const messages = {
+            'create-project': '✨ Opening Create Project page...',
+            'allocations': '📊 Loading Allocations...',
+            'edit-project': '✏️ Edit Project mode...',
+            'project-details': '👁️ Project Details...',
+            'teams': '👥 Teams Section...',
+            'reports': '📈 Reports & Analytics...'
+          };
+          
+          for (let key in messages) {
+            if (page.startsWith(key)) {
+              return messages[key];
+            }
+          }
+          return '📍 Loading page...';
+        };
+
+        const showNotification = (message) => {
+          const notification = document.createElement('div');
+          notification.className = 'alert alert-info alert-dismissible fade show';
+          notification.id = 'navNotification';
+          notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+          `;
+          notification.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          `;
+          document.body.appendChild(notification);
+          
+          // Auto remove after 3 seconds
+          setTimeout(() => {
+            if (notification.parentElement) {
+              notification.remove();
+            }
+          }, 3000);
+        };
+
+        // --- NOTIFICATION FUNCTIONS ---
+        window.handleNotificationAction = (action, notificationId) => {
+          const actions = {
+            'welcome': '👋 Welcome message sent!',
+            'view': '👁️ Opening project details...',
+            'review': '📋 Opening review panel...',
+            'reply': '💬 Opening comment thread...',
+            'update': '⬇️ Starting system update...'
+          };
+          
+          const message = actions[action] || '✓ Action completed!';
+          showNotification(message);
+          
+          // Dismiss the notification after action
+          setTimeout(() => {
+            dismissNotification(notificationId);
+          }, 500);
+        };
+
+        window.dismissNotification = (notificationId) => {
+          const notificationElements = document.querySelectorAll('.list-group-item');
+          if (notificationElements[notificationId - 1]) {
+            notificationElements[notificationId - 1].style.transition = 'all 0.3s ease';
+            notificationElements[notificationId - 1].style.opacity = '0';
+            notificationElements[notificationId - 1].style.transform = 'translateX(20px)';
+            
+            setTimeout(() => {
+              notificationElements[notificationId - 1].remove();
+              updateNotificationCount();
+            }, 300);
+          }
+        };
+
+        window.markAllAsRead = () => {
+          const badge = document.querySelector('#notificationDropdown .badge');
+          if (badge) {
+            badge.textContent = '0';
+            badge.style.display = 'none';
+          }
+          showNotification('✓ All notifications marked as read');
+        };
+
+        const updateNotificationCount = () => {
+          const remainingNotifications = document.querySelectorAll('.list-group-item').length;
+          const badge = document.querySelector('#notificationDropdown .badge');
+          if (badge) {
+            badge.textContent = remainingNotifications;
+            if (remainingNotifications === 0) {
+              badge.style.display = 'none';
+            }
+          }
+        };
+      });
+    </script>
+  </body>
+</html>
